@@ -17,6 +17,7 @@ const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 client.once(Events.ClientReady, async readyClient => {
   const guilds = [...readyClient.guilds.cache.values()].sort((a, b) => a.joinedTimestamp - b.joinedTimestamp);
 
+  // CSV goes to stdout and the summary to stderr, so "> guilds.csv" stays clean CSV.
   console.log("joined_at,member_count,guild_id,name");
   for (const guild of guilds) {
     console.log([new Date(guild.joinedTimestamp).toISOString(), guild.memberCount, guild.id, guild.name].map(csv).join(","));

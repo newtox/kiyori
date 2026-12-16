@@ -155,6 +155,7 @@ client.on(Events.GuildCreate, guild => {
 });
 
 client.on(Events.GuildDelete, guild => {
+  // During Discord outages GuildDelete fires with an unavailable guild, the bot didn't actually leave.
   if (!guild.available) return;
   const members = guild.memberCount ? ` which had ${guild.memberCount} members` : "";
   void sendLog(0xed4245, `Left Server: ${guild.name ?? guild.id}${members}.`);
