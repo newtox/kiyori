@@ -62,6 +62,7 @@ const commands = [
     .setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
 ];
 
+/** A link button that invites Shiori, labeled in the user's language. */
 function shioriButton(locale: string) {
   return new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(t(locale).invite).setURL(shioriUrl)
@@ -73,6 +74,10 @@ interface Gif {
   anime?: string;
 }
 
+/**
+ * Loads a random GIF for the roleplay action from nekos.best, with the anime it is from if known.
+ * Throws if nekos.best doesn't answer within five seconds or sends something unexpected.
+ */
 async function fetchImage(action: Action): Promise<Gif> {
   const res = await fetch(`https://nekos.best/api/v2/${action}`, {
     headers: { "User-Agent": "Kiyori (https://newtox.de)" },
@@ -85,6 +90,10 @@ async function fetchImage(action: Action): Promise<Gif> {
   return { url: result.url, anime: typeof result.anime_name === "string" ? result.anime_name : undefined };
 }
 
+/**
+ * Answers /roleplay with a GIF and a sentence like "A hugs B". The target is pinged,
+ * unless it's a bot. If no GIF can be loaded, an error text is shown instead.
+ */
 async function handleRoleplay(interaction: ChatInputCommandInteraction) {
   const action = interaction.options.getString("action", true) as Action;
   const target = interaction.options.getUser("user", true);
@@ -116,6 +125,7 @@ async function handleRoleplay(interaction: ChatInputCommandInteraction) {
   });
 }
 
+/** Answers /about with what happened to Kiyori and a button to invite Shiori. */
 async function handleAbout(interaction: ChatInputCommandInteraction) {
   const embed = new EmbedBuilder()
     .setColor(Colors.Blurple)
@@ -127,6 +137,7 @@ async function handleAbout(interaction: ChatInputCommandInteraction) {
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
+/** Posts a colored line to the log channel. Errors are only logged to the console. */
 async function sendLog(color: number, text: string) {
   if (!logChannelId) return;
   try {
@@ -141,6 +152,7 @@ async function sendLog(color: number, text: string) {
   }
 }
 
+/** Logs a used command with the user and the server to the log channel. */
 function logCommand(interaction: ChatInputCommandInteraction) {
   const user = interaction.user;
   const name = user.globalName && user.globalName !== user.username ? `${user.globalName} (${user.username})` : user.username;

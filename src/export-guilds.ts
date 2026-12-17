@@ -7,6 +7,7 @@ if (!token) {
   process.exit(1);
 }
 
+/** Quotes a CSV value if it contains a comma, a quote or a line break. */
 function csv(value: string | number): string {
   const s = String(value);
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;

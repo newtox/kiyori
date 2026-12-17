@@ -85,6 +85,7 @@ const strings: Record<Lang, Strings> = {
   }
 };
 
+/** The texts in the user's Discord language, falling back to English. */
 export function t(locale: string): Strings {
   const lang = locale.split("-")[0] as Lang;
   return strings[lang] ?? strings.en;
