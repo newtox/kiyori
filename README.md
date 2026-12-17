@@ -2,7 +2,7 @@
 
 Kiyori is a small Discord bot for anime roleplay GIFs. Most of her old features now live in [Shiori](https://github.com/newtox/shiori), and `/about` points servers there.
 
-## Commands
+## Features
 
 - `/roleplay action user`: hug, pat, cuddle, kiss or slap someone with an anime GIF from [nekos.best](https://nekos.best). The footer shows which anime the GIF is from.
 - `/about`: what happened to Kiyori, with a button to invite Shiori.
@@ -39,6 +39,26 @@ TOKEN=... npm start
 ```
 
 `npm run export-guilds` logs in once and prints every server as CSV (join date, member count, ID, name) plus the joins per month, then exits.
+
+## Contributing
+
+Bug reports and ideas are welcome as issues. If you want to change something yourself:
+
+1. Fork the repository
+2. Create a branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m 'Add your feature'`
+4. Push the branch: `git push origin feature/your-feature`
+5. Open a pull request
+
+How to run it locally is described under [Development](#development). For bigger changes, please open an issue first so we can talk about it.
+
+## License
+
+This project is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)** License.
+
+- **License**: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+By contributing, you agree that your contributions will be licensed under the same license.
 
 ## Contact
 
